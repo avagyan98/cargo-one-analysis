@@ -1,0 +1,31 @@
+flowchart LR
+    subgraph SRC["📄 Source (CSV)"]
+        A1["Flight Schedule Extract<br/>41 961 rows · 29 cols"]
+        A2["Routing Bundles<br/>13 813 rows · 14 cols"]
+    end
+    subgraph RAW["🗄️ RAW · dbo"]
+        B1["dbo.schedules<br/>all NVARCHAR"]
+        B2["dbo.routings<br/>all NVARCHAR"]
+    end
+    subgraph CLEAN["🧹 CLEAN · clean.*"]
+        C1["carrier"]
+        C2["airport"]
+        C3["flight_schedule"]
+        C4["route"]
+        C5["route_segment"]
+    end
+    subgraph AN["📊 ANALYSIS · analysis.*"]
+        D1["segment_match"]
+        D2["connection"]
+        D3["v_route_verification"]
+    end
+    E["📈 KPIs · presentation"]
+
+    A1 -- "00 BULK INSERT" --> B1
+    A2 -- "00 BULK INSERT" --> B2
+    B1 -- "01 profile · 02 DQ checks" --> CLEAN
+    B2 -- "03 fix 13 issues" --> CLEAN
+    CLEAN -- "04 matching" --> D1
+    CLEAN -- "05 connections" --> D2
+    D1 --> D3
+    D1 & D2 & D3 -- "06 capacity · 07 KPIs" --> E
