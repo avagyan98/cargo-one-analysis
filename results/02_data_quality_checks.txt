@@ -1,0 +1,29 @@
+Changed database context to 'CargoOne'.
+check_id|table_name|description|affected_rows|total_rows|pct|status
+--------|----------|-----------|-------------|----------|---|------
+DQ-01|schedules|Duplicate column GENACFT: rows where the two copies differ|0|41961|.0|ISSUE: redundant (0 = exact copy / constant)
+DQ-02|schedules|Column ARRAPT does not contain the arrival airport|41961|41961|100.0|ISSUE
+DQ-02b|schedules|Column ARRAPT differs from departure country (0 = it IS the departure country)|0|41961|.0|CAUSE PROVEN
+DQ-03|schedules|Redundant columns: FILE_DATE<>FLIGHT_DATE, FLTNO<>OPERATING_FLTNO, DEPAPT<>DEPARTURE_AIRPORT|0|41961|.0|ISSUE: redundant (0 = exact copy / constant)
+DQ-03b|schedules|Constant columns: FLIGHT_COUNT <> 1 or FLTSUFFX not empty|0|41961|.0|ISSUE: redundant (0 = exact copy / constant)
+DQ-04|schedules|Values that cannot be converted to the expected type (date/number/time)|0|41961|.0|ISSUE: all text (0 = every value convertible)
+DQ-05|schedules|ELPTIM stored as HHMM, not minutes (rows with ELPTIM >= 100 that would be misread)|40934|41961|97.6|ISSUE
+DQ-05b|schedules|ELPTIM minute part >= 60 (0 = confirms HHMM format)|0|41961|.0|CAUSE PROVEN
+DQ-06|schedules|ARRDAY is NULL (means: arrives the same day)|19671|41961|46.9|ISSUE
+DQ-07|schedules|AIR flights with TONS = 0 (capacity missing)|1272|41961|3.0|ISSUE
+DQ-07b|schedules|... of which aircraft type 330 (A330)|1269|41961|3.0|ISSUE
+DQ-08|routings|Bundles that contain more than one origin/destination pair|39|5690|.7|ISSUE
+DQ-08b|routings|Duplicate keys on (bundle, origin, destination, segment_number) (0 = valid key)|0|13813|.0|CAUSE PROVEN
+DQ-09|routings|Flight numbers with zero padding (e.g. TP087)|1893|13813|13.7|ISSUE
+DQ-09b|routings|Flight numbers with a letter suffix (e.g. TP5000D) — suffix never used in schedule|743|13813|5.4|ISSUE
+DQ-10|routings|transport_type = ROAD (called SURFACE in schedules)|3781|13813|27.4|ISSUE
+DQ-11|routings|Timestamps stored as text with " UTC" suffix|13813|13813|100.0|ISSUE
+DQ-12|routings|ROAD-labelled segments that are scheduled AIR flights (wrong transport type)|1027|13813|7.4|ISSUE
+DQ-13|routings|Segments by carriers missing from the schedule (TR, QJ, P3, WD)|474|13813|3.4|ISSUE
+DQ-13b|routings|Segments departing after the schedule window ends|21|13813|.2|ISSUE
+OK-01|schedules|Duplicate flights (same date, carrier, number, leg)|0|41961|.0|PASSED
+OK-02|routings|Arrival before departure|0|13813|.0|PASSED
+OK-03|routings|Broken chains (segment n ends where n+1 does not start)|0|13813|.0|PASSED
+OK-04|routings|Last segment does not end at the route destination|0|13813|.0|PASSED
+OK-05|routings|Routes with gaps in segment numbering|0|13813|.0|PASSED
+OK-06|schedules|ATK_ESTIMATE differs from TONS × DISTANCE_KM|0|41961|.0|PASSED

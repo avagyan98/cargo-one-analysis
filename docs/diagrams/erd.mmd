@@ -1,0 +1,74 @@
+erDiagram
+    CARRIER ||--o{ FLIGHT_SCHEDULE : operates
+    CARRIER ||--o{ ROUTE_SEGMENT   : "sold as"
+    AIRPORT ||--o{ FLIGHT_SCHEDULE : "departs / arrives"
+    AIRPORT ||--o{ ROUTE           : "origin / destination"
+    AIRPORT ||--o{ ROUTE_SEGMENT   : "from / to"
+    ROUTE   ||--|{ ROUTE_SEGMENT   : "consists of"
+    FLIGHT_SCHEDULE |o--o{ SEGMENT_MATCH : "matched to"
+    ROUTE_SEGMENT   }o--|| SEGMENT_MATCH : "flight instance"
+
+    CARRIER {
+        char2 carrier_iata PK
+        char3 carrier_icao
+        nvarchar carrier_name
+        bit in_schedule
+    }
+    AIRPORT {
+        char3 airport_code PK
+        char3 city_code
+        char2 country_code
+        decimal latitude
+        decimal longitude
+        smallint utc_offset_min "inferred"
+    }
+    FLIGHT_SCHEDULE {
+        int flight_id PK
+        date flight_date
+        char2 carrier_iata FK
+        smallint flight_no
+        char3 dep_airport FK
+        char3 arr_airport FK
+        varchar transport_mode "AIR | SURFACE"
+        varchar aircraft_type
+        decimal capacity_tons "NULL = missing"
+        bit capacity_missing
+        decimal distance_km
+        decimal atk
+        time dep_time_local
+        time arr_time_local
+        tinyint arr_day_offset
+        int elapsed_min
+    }
+    ROUTE {
+        int route_id PK
+        varchar routing_bundle "UK with O+D"
+        char3 origin FK
+        char3 destination FK
+        tinyint segment_count
+        tinyint surface_segments
+        datetime2 first_departure_utc
+        datetime2 last_arrival_utc
+        decimal transit_hours "computed"
+    }
+    ROUTE_SEGMENT {
+        int route_id PK
+        tinyint segment_number PK
+        varchar flight_number_raw
+        char2 carrier_iata FK
+        smallint flight_no
+        char1 flight_suffix
+        varchar transport_mode_raw
+        varchar transport_mode "corrected"
+        char3 seg_origin FK
+        char3 seg_destination FK
+        datetime2 departure_utc
+        datetime2 arrival_utc
+    }
+    SEGMENT_MATCH {
+        int instance_id PK
+        int flight_id FK
+        int utc_offset_min
+        varchar match_status
+        int used_in_segments
+    }

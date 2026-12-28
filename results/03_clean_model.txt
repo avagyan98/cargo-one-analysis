@@ -1,0 +1,9 @@
+Changed database context to 'CargoOne'.
+step|raw_rows|clean_rows
+----|--------|----------
+schedules → clean.flight_schedule|41961|41961
+routings → clean.route_segment|13813|13813
+distinct (bundle,O,D) → clean.route|5762|5762
+segments relabelled ROAD → AIR (DQ-12)|3781|1027
+airports|NULL|186
+carriers|NULL|7

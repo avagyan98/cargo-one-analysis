@@ -1,0 +1,16 @@
+flowchart TD
+    S["Route segment<br/>e.g. TP087 LIS→GRU 15-May 22:35 UTC"] --> Q1{"Carrier in<br/>schedule extract?"}
+    Q1 -- no --> R3["3 · Carrier not in schedule"]
+    Q1 -- yes --> Q2{"Same carrier + number + leg<br/>on UTC date ±1 day, with<br/>offset −12 h…+14 h?"}
+    Q2 -- yes --> Q3{"Offset = airport's<br/>usual UTC offset?"}
+    Q3 -- yes --> R1["1 · Matched ✅"]
+    Q3 -- no --> R2["2 · Matched, time changed ⚠️"]
+    Q2 -- no --> Q4{"Date inside<br/>30 Apr – 29 Jul?"}
+    Q4 -- no --> R4["4 · Outside window"]
+    Q4 -- yes --> Q5{"Letter suffix?<br/>TP5000D"}
+    Q5 -- yes --> R5["5 · Truck code"]
+    Q5 -- no --> Q6{"Number + leg exists<br/>on another date?"}
+    Q6 -- yes --> R6["6 · Not on this date"]
+    Q6 -- no --> Q7{"Leg exists under<br/>another number?"}
+    Q7 -- yes --> R7["7 · Other flight no."]
+    Q7 -- no --> R8["8 · Not in schedule ❌"]

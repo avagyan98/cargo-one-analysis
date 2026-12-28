@@ -1,5 +1,13 @@
+# raw source data (work-sample files, not redistributed)
 data/
 *.zip
+
+# keep aggregated result tables, ignore any other CSV
 *.csv
+!results/*.csv
+
+# IDE / OS
 .idea/
+.vscode/
 .DS_Store
+node_modules/

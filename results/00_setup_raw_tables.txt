@@ -1,0 +1,13 @@
+Changed database context to 'CargoOne'.
+
+(41961 rows affected)
+
+(13813 rows affected)
+
+(0 rows affected)
+table_name|row_count
+----------|---------
+schedules|41961
+routings|13813
+
+(2 rows affected)
