@@ -1,0 +1,47 @@
+Changed database context to 'CargoOne'.
+match_status|flight_instances|pct_instances|route_segments|pct_segments
+------------|----------------|-------------|--------------|------------
+1 Matched|1184|46.7|7782|56.3
+2 Matched, departure time differs|279|11.0|2044|14.8
+3 Carrier not in schedule extract|212|8.4|474|3.4
+4 Outside schedule window|14|.6|16|.1
+5 Suffix flight no. (truck code)|180|7.1|742|5.4
+6 Flight exists, not on this date|78|3.1|351|2.5
+7 Leg exists, other flight no.|252|9.9|1257|9.1
+8 Not in schedule at all|337|13.3|1147|8.3
+carrier_iata|transport_mode|flight_instances|matched|match_pct
+------------|--------------|----------------|-------|---------
+RU|AIR|821|686|83.6
+TP|AIR|737|667|90.5
+RU|SURFACE|467|0|.0
+TP|SURFACE|180|0|.0
+LY|AIR|119|110|92.4
+routes|fully_verified_routes|pct_verified|pct_verified_air_only|pct_verified_with_truck
+------|---------------------|------------|---------------------|-----------------------
+5762|2578|44.7|81.0|.0
+airport_code|country_code|utc_offset_hours
+------------|------------|----------------
+LIS|PT|1
+FRA|DE|2
+AMS|NL|2
+CDG|FR|2
+TLV|IL|3
+OPO|PT|1
+SVO|RU|3
+MXP|IT|2
+MAD|ES|2
+LHR|GB|1
+KJA|RU|7
+BCN|ES|2
+BRU|BE|2
+ZRH|CH|2
+LGG|BE|2
+MUC|DE|2
+HAM|DE|2
+DUS|DE|2
+CPH|DK|2
+ARN|SE|2
+SVX|RU|5
+transport_mode|matched|same_duration|pct_same
+--------------|-------|-------------|--------
+AIR|1463|1430|97.7

@@ -1,0 +1,19 @@
+Changed database context to 'CargoOne'.
+kpi_group|kpi|value|unit
+---------|---|-----|----
+Data|Scheduled flight legs|41961.0|rows
+Data|Offered routes (bundle + origin + destination)|5762.0|routes
+Data|Route segments|13813.0|rows
+Quality|Data quality issues found|13.0|issues
+Quality|ROAD segments that are really AIR flights|1027.0|segments
+Matching|AIR flights found in schedule (carriers covered)|87.2|%
+Matching|Truck legs found in schedule|.0|%
+Matching|Routes fully verifiable against schedule|44.7|%
+Matching|Matched flights whose departure time changed|19.1|%
+Transit|Average transit time (air-only routes)|43.7|hours
+Transit|Average transit time (routes with a truck leg)|74.0|hours
+Transit|Share of transit time spent waiting at hubs|64.7|%
+Transit|Transfers waiting more than 24 h|55.2|%
+Capacity|TAP A330 flights with capacity missing|1269.0|flights
+Capacity|Routes using a flight with missing capacity|37.7|%
+Capacity|Growth of weekly AIR flights (wk 18 → wk 29)|84.9|%
